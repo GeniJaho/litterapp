@@ -89,19 +89,19 @@ class Photo extends Model
     }
 
     /**
-     * @return Attribute<callable, callable>
+     * @return Attribute<string, never>
      */
     protected function fullPath(): Attribute
     {
-        return Attribute::make(get: fn () => Storage::url($this->path));
+        return Attribute::get(fn (): string => Storage::url($this->path));
     }
 
     /**
      * @param  Builder<Photo>  $query
      */
-    protected function scopeForUser(Builder $query, User $user): void
+    protected function scopeForUser(Builder $query, User $user, ?PhotoFilters $filters = null): void
     {
-        $filters = $user->settings->photo_filters;
+        $filters ??= $user->settings->photo_filters;
         $userIds = $filters->user_ids ?? [];
         $allUsers = $filters !== null && $filters->all_users;
 

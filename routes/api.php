@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ListPhotosController;
 use App\Http\Controllers\Api\LitterbotUrlController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -20,3 +21,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::middleware(['throttle:api'])->post('/litterbot/url', LitterbotUrlController::class);
+
+Route::middleware(['auth:sanctum', 'throttle:api'])->get('/photos', ListPhotosController::class)->name('api.photos.index');
