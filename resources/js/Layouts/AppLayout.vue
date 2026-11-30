@@ -55,13 +55,18 @@ const logout = () => {
                         <div class="flex">
                             <!-- Logo -->
                             <div class="shrink-0 flex items-center mt-6 md:mt-0">
-                                <Link :href="route('home')">
+                                <Link :href="route('home')" aria-label="LitterApp home" class="transition-opacity hover:opacity-80">
                                     <ApplicationMark class="block h-14"/>
                                 </Link>
                             </div>
 
                             <!-- Navigation Links -->
-                            <div class="hidden sm:space-x-8 md:space-x-6 lg:space-x-12 sm:-my-px ml-12 lg:ml-14 md:flex">
+                            <div class="hidden xl:flex -my-px ml-10 gap-x-6 2xl:ml-14 2xl:gap-x-12">
+                                <NavLink :href="route('home')"
+                                         :active="route().current('home')"
+                                >
+                                    Home
+                                </NavLink>
                                 <NavLink v-if="$page.props.auth.user"
                                          :href="route('dashboard')"
                                          :active="route().current('dashboard')"
@@ -101,7 +106,7 @@ const logout = () => {
                             </div>
                         </div>
 
-                        <div class="hidden md:flex md:items-center md:ml-6">
+                        <div class="hidden xl:flex xl:items-center xl:ml-6">
                             <div class="ml-3 relative">
                                 <a :href="facebookLink"
                                    target="_blank"
@@ -288,7 +293,7 @@ const logout = () => {
                             </div>
                         </div>
 
-                        <div class="-mr-2 flex items-center md:hidden">
+                        <div class="-mr-2 flex items-center xl:hidden">
                             <ThemeSwitcher/>
 
                             <!-- Hamburger -->
@@ -323,8 +328,14 @@ const logout = () => {
 
                 <!-- Responsive Navigation Menu MOBILEEEEEE-->
                 <div :class="{'block': showingNavigationDropdown, 'hidden': ! showingNavigationDropdown}"
-                     class="sm:hidden">
+                     class="xl:hidden">
                     <div class="pt-2 pb-3 space-y-1">
+
+                        <ResponsiveNavLink :href="route('home')"
+                                           :active="route().current('home')"
+                        >
+                            Home
+                        </ResponsiveNavLink>
 
                         <ResponsiveNavLink v-if="$page.props.auth.user"
                                            :href="route('dashboard')"
