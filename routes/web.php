@@ -44,6 +44,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 Route::get('/announcements', AnnouncementsController::class)->name('announcements');
 Route::get('/docs/en/', DocsController::class)->name('docs');
+Route::view('/api-docs', 'scribe.index')->name('api-docs');
+Route::redirect('/api-docs.postman', '/vendor/scribe/collection.json')->name('scribe.postman');
+Route::redirect('/api-docs.openapi', '/vendor/scribe/openapi.yaml')->name('scribe.openapi');
 Route::get('/events', EventsController::class)->name('events');
 
 Route::get('/auth/google/redirect', [GoogleController::class, 'redirect'])->name('auth.google.redirect');

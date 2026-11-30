@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Providers\ApiDocsServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Providers\AuthServiceProvider;
 use App\Providers\EventServiceProvider;
@@ -180,6 +181,7 @@ return [
         RouteServiceProvider::class,
         FortifyServiceProvider::class,
         JetstreamServiceProvider::class,
+        ApiDocsServiceProvider::class,
     ])->toArray(),
 
     /*

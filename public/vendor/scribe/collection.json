@@ -1,0 +1,1150 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "https:\/\/litterapp.net"
+        }
+    ],
+    "info": {
+        "name": "LitterApp",
+        "_postman_id": "04754963-f823-427f-9e87-292c2f405547",
+        "description": "",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Endpoints",
+            "description": "",
+            "item": [
+                {
+                    "name": "GET api\/user",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/user",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/user"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"id\":1,\"name\":\"Harmony Erdman\",\"email\":\"moore.mafalda@example.net\",\"email_verified_at\":\"2026-01-01T09:00:00.000000Z\",\"current_team_id\":null,\"profile_photo_path\":null,\"settings\":{\"picked_up_by_default\":true,\"recycled_by_default\":false,\"deposit_by_default\":false,\"litterbot_enabled\":true,\"consent_to_training_at\":null,\"photo_filters\":null,\"per_page\":25,\"sort_column\":\"id\",\"sort_direction\":\"desc\"},\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\",\"two_factor_confirmed_at\":null,\"profile_photo_url\":\"https:\\\/\\\/ui-avatars.com\\\/api\\\/?name=H+E&color=1F2937&background=e3faf8\"}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "POST upload",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "upload",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/upload"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"photo\":\"tjqotbhpzwonwlzospqcs\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST photos\/items",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photos\/items",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photos\/items"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "DELETE photos\/items",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photos\/items",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photos\/items"
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST photos\/tags",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photos\/tags",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photos\/tags"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET my-photos",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "my-photos",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/my-photos"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET my-photos\/ids",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "my-photos\/ids",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/my-photos\/ids"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "[3,2,1]",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "GET photos\/export",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photos\/export",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photos\/export"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                },
+                                {
+                                    "key": "content-disposition",
+                                    "value": "attachment; filename=\"photos.json\""
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"photos\":[{\"id\":1,\"original_file_name\":\"itaque.jpg\",\"latitude\":-40.851004,\"longitude\":-118.861048,\"taken_at_local\":\"2025-12-12 03:30:00\",\"created_at\":\"2026-01-01T09:00:00+00:00\",\"items\":[{\"name\":\"Cap (Nitrous Canister Cap)\",\"picked_up\":false,\"recycled\":false,\"deposit\":true,\"quantity\":5,\"tags\":[{\"type\":\"Brand\",\"name\":\"Bentasil\"},{\"type\":\"Brand\",\"name\":\"Solevita\"}]},{\"name\":\"Book\",\"picked_up\":true,\"recycled\":true,\"deposit\":false,\"quantity\":1,\"tags\":[{\"type\":\"Brand\",\"name\":\"Alesto\"},{\"type\":\"Brand\",\"name\":\"Finley\"}]}]},{\"id\":2,\"original_file_name\":\"enim.jpg\",\"latitude\":73.880708,\"longitude\":-84.403203,\"taken_at_local\":\"2025-12-22 11:21:00\",\"created_at\":\"2026-01-01T09:00:00+00:00\",\"items\":[{\"name\":\"Drink Pouch\",\"picked_up\":true,\"recycled\":false,\"deposit\":false,\"quantity\":5,\"tags\":[{\"type\":\"Brand\",\"name\":\"Alpen\"},{\"type\":\"Brand\",\"name\":\"Fruity Bakes\"}]},{\"name\":\"Knife\",\"picked_up\":true,\"recycled\":true,\"deposit\":false,\"quantity\":4,\"tags\":[{\"type\":\"Brand\",\"name\":\"Pipers\"},{\"type\":\"Brand\",\"name\":\"Praxis\"}]}]},{\"id\":3,\"original_file_name\":\"nemo.jpg\",\"latitude\":12.781541,\"longitude\":90.292357,\"taken_at_local\":\"2025-11-04 11:51:00\",\"created_at\":\"2026-01-01T09:00:00+00:00\",\"items\":[{\"name\":\"Cd\",\"picked_up\":false,\"recycled\":true,\"deposit\":false,\"quantity\":2,\"tags\":[{\"type\":\"Brand\",\"name\":\"Gobstopper\"},{\"type\":\"Brand\",\"name\":\"Ritter Sport\"}]},{\"name\":\"Toy (Waterpistol)\",\"picked_up\":true,\"recycled\":false,\"deposit\":false,\"quantity\":5,\"tags\":[{\"type\":\"Brand\",\"name\":\"Dollar Store\"},{\"type\":\"Brand\",\"name\":\"Xbull\"}]}]}]}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "GET photos\/{id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photos\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photos\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the photo."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"photo\":{\"id\":1,\"user_id\":1,\"path\":\"photos\\\/iITW6It2QzqGqLiO6pRh5xQA8rFxNTVwlDmSNAcF.jpg\",\"original_file_name\":\"itaque.jpg\",\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\",\"latitude\":-40.851004,\"longitude\":-118.861048,\"taken_at_local\":\"2025-12-12 03:30:00\",\"size_kb\":250,\"share_token\":null,\"share_expires_at\":null,\"share_view_count\":0,\"full_path\":\"\\\/storage\\\/photos\\\/iITW6It2QzqGqLiO6pRh5xQA8rFxNTVwlDmSNAcF.jpg\",\"photo_items\":[{\"id\":2,\"photo_id\":1,\"item_id\":40,\"picked_up\":true,\"recycled\":true,\"quantity\":1,\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\",\"deposit\":false,\"item\":{\"id\":40,\"name\":\"Book\"},\"tags\":[{\"id\":67,\"name\":\"Alesto\",\"pivot\":{\"photo_item_id\":2,\"tag_id\":67,\"id\":4,\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\"}},{\"id\":513,\"name\":\"Finley\",\"pivot\":{\"photo_item_id\":2,\"tag_id\":513,\"id\":3,\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\"}}]},{\"id\":1,\"photo_id\":1,\"item_id\":63,\"picked_up\":false,\"recycled\":false,\"quantity\":5,\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\",\"deposit\":true,\"item\":{\"id\":63,\"name\":\"Cap (Nitrous Canister Cap)\"},\"tags\":[{\"id\":157,\"name\":\"Bentasil\",\"pivot\":{\"photo_item_id\":1,\"tag_id\":157,\"id\":2,\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\"}},{\"id\":1317,\"name\":\"Solevita\",\"pivot\":{\"photo_item_id\":1,\"tag_id\":1317,\"id\":1,\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\"}}]}],\"photo_suggestions\":[{\"id\":1,\"photo_id\":1,\"item_id\":141,\"item_score\":75,\"item_count\":8,\"brand_tag_id\":null,\"brand_score\":null,\"brand_count\":null,\"content_tag_id\":null,\"content_score\":null,\"content_count\":null,\"is_accepted\":null,\"predictions\":null,\"prediction_items\":{\"items\":[],\"brands\":[],\"content\":[]},\"item\":{\"id\":141,\"name\":\"Inhaler\"},\"brand_tag\":null,\"content_tag\":null}]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "DELETE photos\/{id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photos\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photos\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": 1,
+                                    "description": "The ID of the photo."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST photos\/{photo_id}\/share",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photos\/:photo_id\/share",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photos\/:photo_id\/share",
+                            "variable": [
+                                {
+                                    "id": "photo_id",
+                                    "key": "photo_id",
+                                    "value": 1,
+                                    "description": "The ID of the photo."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"expires_in\":7}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "DELETE photos\/{photo_id}\/share",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photos\/:photo_id\/share",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photos\/:photo_id\/share",
+                            "variable": [
+                                {
+                                    "id": "photo_id",
+                                    "key": "photo_id",
+                                    "value": 1,
+                                    "description": "The ID of the photo."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST photos\/{photo_id}\/tag-shortcuts\/{tagShortcut_id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photos\/:photo_id\/tag-shortcuts\/:tagShortcut_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photos\/:photo_id\/tag-shortcuts\/:tagShortcut_id",
+                            "variable": [
+                                {
+                                    "id": "photo_id",
+                                    "key": "photo_id",
+                                    "value": 1,
+                                    "description": "The ID of the photo."
+                                },
+                                {
+                                    "id": "tagShortcut_id",
+                                    "key": "tagShortcut_id",
+                                    "value": 1,
+                                    "description": "The ID of the tagShortcut."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "[]"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST photos\/{photo_id}\/items",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photos\/:photo_id\/items",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photos\/:photo_id\/items",
+                            "variable": [
+                                {
+                                    "id": "photo_id",
+                                    "key": "photo_id",
+                                    "value": 1,
+                                    "description": "The ID of the photo."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"item_ids\":[\"consequatur\"],\"brand_tag_ids\":[6],\"content_tag_ids\":[6]}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST photo-items\/{photoItem_id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photo-items\/:photoItem_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photo-items\/:photoItem_id",
+                            "variable": [
+                                {
+                                    "id": "photoItem_id",
+                                    "key": "photoItem_id",
+                                    "value": 1,
+                                    "description": "The ID of the photoItem."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"picked_up\":false,\"recycled\":true,\"deposit\":false,\"quantity\":21}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "DELETE photo-items\/{photoItem_id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photo-items\/:photoItem_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photo-items\/:photoItem_id",
+                            "variable": [
+                                {
+                                    "id": "photoItem_id",
+                                    "key": "photoItem_id",
+                                    "value": 1,
+                                    "description": "The ID of the photoItem."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST photo-items\/{photoItem_id}\/tags",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photo-items\/:photoItem_id\/tags",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photo-items\/:photoItem_id\/tags",
+                            "variable": [
+                                {
+                                    "id": "photoItem_id",
+                                    "key": "photoItem_id",
+                                    "value": 1,
+                                    "description": "The ID of the photoItem."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"tag_ids\":[6]}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "DELETE photo-items\/{photoItem_id}\/tags\/{tag_id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photo-items\/:photoItem_id\/tags\/:tag_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photo-items\/:photoItem_id\/tags\/:tag_id",
+                            "variable": [
+                                {
+                                    "id": "photoItem_id",
+                                    "key": "photoItem_id",
+                                    "value": 1,
+                                    "description": "The ID of the photoItem."
+                                },
+                                {
+                                    "id": "tag_id",
+                                    "key": "tag_id",
+                                    "value": 1,
+                                    "description": "The ID of the tag."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST photo-items\/{photoItem_id}\/copy",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photo-items\/:photoItem_id\/copy",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photo-items\/:photoItem_id\/copy",
+                            "variable": [
+                                {
+                                    "id": "photoItem_id",
+                                    "key": "photoItem_id",
+                                    "value": 1,
+                                    "description": "The ID of the photoItem."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST photo-suggestions\/{photoSuggestion_id}\/reject",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "photo-suggestions\/:photoSuggestion_id\/reject",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/photo-suggestions\/:photoSuggestion_id\/reject",
+                            "variable": [
+                                {
+                                    "id": "photoSuggestion_id",
+                                    "key": "photoSuggestion_id",
+                                    "value": 1,
+                                    "description": "The ID of the photoSuggestion."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST settings",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "settings",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/settings"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET user\/tag-shortcuts",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcuts",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcuts"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST user\/tag-shortcuts",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcuts",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcuts"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"shortcut\":\"tjqotbhpzwonwlzospqcs\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET user\/tag-shortcuts\/{tagShortcut_id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcuts\/:tagShortcut_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcuts\/:tagShortcut_id",
+                            "variable": [
+                                {
+                                    "id": "tagShortcut_id",
+                                    "key": "tagShortcut_id",
+                                    "value": 1,
+                                    "description": "The ID of the tagShortcut."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": [
+                        {
+                            "header": [
+                                {
+                                    "key": "content-type",
+                                    "value": "application\/json"
+                                }
+                            ],
+                            "code": 200,
+                            "body": "{\"tagShortcut\":{\"id\":1,\"user_id\":1,\"shortcut\":\"dolorem\",\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\",\"used_times\":0,\"tag_shortcut_items\":[{\"id\":1,\"tag_shortcut_id\":1,\"item_id\":265,\"picked_up\":true,\"recycled\":false,\"deposit\":false,\"quantity\":2,\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\",\"item\":{\"id\":265,\"name\":\"Sigar\"},\"tags\":[{\"id\":537,\"name\":\"Freal\",\"pivot\":{\"tag_shortcut_item_id\":1,\"tag_id\":537,\"id\":2,\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\"}},{\"id\":1624,\"name\":\"Soda\",\"pivot\":{\"tag_shortcut_item_id\":1,\"tag_id\":1624,\"id\":1,\"created_at\":\"2026-01-01T09:00:00.000000Z\",\"updated_at\":\"2026-01-01T09:00:00.000000Z\"}}]}]}}",
+                            "name": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "POST user\/tag-shortcuts\/{tagShortcut_id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcuts\/:tagShortcut_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcuts\/:tagShortcut_id",
+                            "variable": [
+                                {
+                                    "id": "tagShortcut_id",
+                                    "key": "tagShortcut_id",
+                                    "value": 1,
+                                    "description": "The ID of the tagShortcut."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"shortcut\":\"tjqotbhpzwonwlzospqcs\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "DELETE user\/tag-shortcuts\/{tagShortcut_id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcuts\/:tagShortcut_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcuts\/:tagShortcut_id",
+                            "variable": [
+                                {
+                                    "id": "tagShortcut_id",
+                                    "key": "tagShortcut_id",
+                                    "value": 1,
+                                    "description": "The ID of the tagShortcut."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST user\/tag-shortcuts\/{tagShortcut_id}\/copy",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcuts\/:tagShortcut_id\/copy",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcuts\/:tagShortcut_id\/copy",
+                            "variable": [
+                                {
+                                    "id": "tagShortcut_id",
+                                    "key": "tagShortcut_id",
+                                    "value": 1,
+                                    "description": "The ID of the tagShortcut."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST user\/tag-shortcuts\/{tagShortcut_id}\/items",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcuts\/:tagShortcut_id\/items",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcuts\/:tagShortcut_id\/items",
+                            "variable": [
+                                {
+                                    "id": "tagShortcut_id",
+                                    "key": "tagShortcut_id",
+                                    "value": 1,
+                                    "description": "The ID of the tagShortcut."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"item_id\":\"consequatur\"}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST user\/tag-shortcut-items\/{tagShortcutItem_id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcut-items\/:tagShortcutItem_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcut-items\/:tagShortcutItem_id",
+                            "variable": [
+                                {
+                                    "id": "tagShortcutItem_id",
+                                    "key": "tagShortcutItem_id",
+                                    "value": 1,
+                                    "description": "The ID of the tagShortcutItem."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"picked_up\":false,\"recycled\":true,\"deposit\":false,\"quantity\":21}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "DELETE user\/tag-shortcut-items\/{tagShortcutItem_id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcut-items\/:tagShortcutItem_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcut-items\/:tagShortcutItem_id",
+                            "variable": [
+                                {
+                                    "id": "tagShortcutItem_id",
+                                    "key": "tagShortcutItem_id",
+                                    "value": 1,
+                                    "description": "The ID of the tagShortcutItem."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST user\/tag-shortcut-items\/{tagShortcutItem_id}\/tags",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcut-items\/:tagShortcutItem_id\/tags",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcut-items\/:tagShortcutItem_id\/tags",
+                            "variable": [
+                                {
+                                    "id": "tagShortcutItem_id",
+                                    "key": "tagShortcutItem_id",
+                                    "value": 1,
+                                    "description": "The ID of the tagShortcutItem."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"tag_ids\":[6]}"
+                        },
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "DELETE user\/tag-shortcut-items\/{tagShortcutItem_id}\/tags\/{tag_id}",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcut-items\/:tagShortcutItem_id\/tags\/:tag_id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcut-items\/:tagShortcutItem_id\/tags\/:tag_id",
+                            "variable": [
+                                {
+                                    "id": "tagShortcutItem_id",
+                                    "key": "tagShortcutItem_id",
+                                    "value": 1,
+                                    "description": "The ID of the tagShortcutItem."
+                                },
+                                {
+                                    "id": "tag_id",
+                                    "key": "tag_id",
+                                    "value": 1,
+                                    "description": "The ID of the tag."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST user\/tag-shortcut-items\/{tagShortcutItem_id}\/copy",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "user\/tag-shortcut-items\/:tagShortcutItem_id\/copy",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/user\/tag-shortcut-items\/:tagShortcutItem_id\/copy",
+                            "variable": [
+                                {
+                                    "id": "tagShortcutItem_id",
+                                    "key": "tagShortcutItem_id",
+                                    "value": 1,
+                                    "description": "The ID of the tagShortcutItem."
+                                }
+                            ]
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": ""
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "type": "string"
+            }
+        ]
+    }
+}
