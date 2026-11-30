@@ -52,76 +52,73 @@ const copyItem = () => {
 
 <template>
     <li class="col-span-1 flex flex-col divide-y divide-gray-200 dark:divide-gray-700 rounded-lg bg-white dark:bg-gray-800 shadow">
-        <div class="px-4 py-5 sm:p-6 flex-1">
-            <h3 class="truncate text-lg font-bold text-gray-900 dark:text-gray-100">
-                {{ item.quantity }}
-                {{ item.name }}
-            </h3>
+        <div class="flex-1 p-4">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="min-w-0 text-lg font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-gray-100">
+                    {{ item.quantity }}
+                    <template v-for="(part, index) in item.name.split('/')" :key="index"><template v-if="index">/<wbr></template>{{ part }}</template>
+                </h3>
+                <div class="flex shrink-0 gap-2">
+                    <IconPrimaryButton
+                        type="button"
+                        @click="copyItem"
+                    >
+                        <span class="sr-only">Copy item</span>
+                        <i class="far fa-fw fa-copy text-xs" aria-hidden="true"></i>
+                    </IconPrimaryButton>
+                    <IconDangerButton
+                        type="button"
+                        @click="$emit('remove-item', item.key)"
+                    >
+                        <span class="sr-only">Remove item</span>
+                        <i class="fas fa-fw fa-trash-alt text-xs" aria-hidden="true"></i>
+                    </IconDangerButton>
+                </div>
+            </div>
+
             <ItemTagFields
-                class="mt-6"
+                class="mt-4"
                 :tags="tags"
                 :item-tags="itemTags"
                 @add-tags="addTagsToItem"
                 @remove-tag="removeTagFromItem"
             />
         </div>
-        <div class="px-4 py-5 sm:p-6 flex flex-row justify-between">
-            <div class="flex flex-col justify-center space-y-3">
-                <div class="flex flex-row items-center">
-                    <TextInput
-                        id="quantity"
-                        type="number"
-                        v-model="item.quantity"
-                        class="w-12 mr-2"
-                        required
-                        min="1"
-                        max="1000"
-                        @input="change"
-                    />
-                    <label for="quantity" class="block font-medium text-sm text-gray-900 dark:text-gray-100">
-                        Quantity
-                    </label>
-                </div>
-
-                <ToggleInput
-                    v-model="item.picked_up"
-                    @update:modelValue="change"
-                    class="block w-full"
-                >
-                    <template #label>Picked Up</template>
-                </ToggleInput>
-                <ToggleInput
-                    v-model="item.recycled"
-                    @update:modelValue="change"
-                    class="block w-full"
-                >
-                    <template #label>Recycled</template>
-                </ToggleInput>
-                <ToggleInput
-                    v-model="item.deposit"
-                    @update:modelValue="change"
-                    class="block w-full"
-                >
-                    <template #label>Deposit</template>
-                </ToggleInput>
+        <div class="grid grid-cols-2 gap-3 p-4">
+            <div class="flex items-center gap-2">
+                <TextInput
+                    :id="`quantity-${item.key}`"
+                    type="number"
+                    v-model="item.quantity"
+                    class="w-14 px-2"
+                    required
+                    min="1"
+                    max="1000"
+                    @input="change"
+                />
+                <label :for="`quantity-${item.key}`" class="block font-medium text-sm text-gray-900 dark:text-gray-100">
+                    Quantity
+                </label>
             </div>
 
-            <div class="flex flex-row flex-1 items-end justify-end gap-3">
-                <IconPrimaryButton
-                    @click="copyItem"
-                >
-                    <i class="far fa-fw fa-copy text-xs"></i>
-                </IconPrimaryButton>
-                <IconDangerButton
-                    @click="$emit('remove-item', item.key)"
-                >
-                    <i class="fas fa-fw fa-trash-alt text-xs"></i>
-                </IconDangerButton>
-            </div>
+            <ToggleInput
+                v-model="item.picked_up"
+                @update:modelValue="change"
+            >
+                <template #label><span class="whitespace-nowrap">Picked Up</span></template>
+            </ToggleInput>
+            <ToggleInput
+                v-model="item.recycled"
+                @update:modelValue="change"
+            >
+                <template #label>Recycled</template>
+            </ToggleInput>
+            <ToggleInput
+                v-model="item.deposit"
+                @update:modelValue="change"
+            >
+                <template #label>Deposit</template>
+            </ToggleInput>
         </div>
     </li>
 </template>
-
-<style scoped>
-
-</style>

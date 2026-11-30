@@ -509,7 +509,7 @@ const adjustZoomLevelWithMouseWheel = (event) => {
                                 Litter Objects
                             </h3>
                             <div class="mt-2">
-                                <TransitionGroup tag="ul" name="items" role="list" class="grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-3">
+                                <TransitionGroup tag="ul" name="items" role="list" class="grid grid-cols-1 gap-6 lg:grid-cols-2 2xl:grid-cols-3">
                                     <PivotItem
                                         v-for="photoItem in photo.photo_items"
                                         :key="photoItem.id"
