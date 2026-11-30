@@ -18,4 +18,16 @@ class EditUser extends EditRecord
             DeleteAction::make(),
         ];
     }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function mutateFormDataBeforeFill(array $data): array
+    {
+        return [
+            ...$data,
+            'admin_notes' => $this->getRecord()->getAttribute('admin_notes'),
+        ];
+    }
 }
