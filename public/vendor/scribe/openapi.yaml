@@ -1,0 +1,1676 @@
+openapi: 3.0.3
+info:
+  title: LitterApp
+  description: ''
+  version: 1.0.0
+servers:
+  -
+    url: 'https://litterapp.net'
+tags:
+  -
+    name: Endpoints
+    description: ''
+components:
+  securitySchemes:
+    default:
+      type: http
+      scheme: bearer
+      description: 'You can retrieve a token by visiting your dashboard and clicking on your Profile icon and then <b>API Tokens</b> in the dropdown menu.'
+security:
+  -
+    default: []
+paths:
+  /api/user:
+    get:
+      summary: ''
+      operationId: getApiUser
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  id: 1
+                  name: 'Harmony Erdman'
+                  email: moore.mafalda@example.net
+                  email_verified_at: '2026-01-01T09:00:00.000000Z'
+                  current_team_id: null
+                  profile_photo_path: null
+                  settings:
+                    picked_up_by_default: true
+                    recycled_by_default: false
+                    deposit_by_default: false
+                    litterbot_enabled: true
+                    consent_to_training_at: null
+                    photo_filters: null
+                    per_page: 25
+                    sort_column: id
+                    sort_direction: desc
+                  created_at: '2026-01-01T09:00:00.000000Z'
+                  updated_at: '2026-01-01T09:00:00.000000Z'
+                  two_factor_confirmed_at: null
+                  profile_photo_url: 'https://ui-avatars.com/api/?name=H+E&color=1F2937&background=e3faf8'
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  name:
+                    type: string
+                    example: 'Harmony Erdman'
+                  email:
+                    type: string
+                    example: moore.mafalda@example.net
+                  email_verified_at:
+                    type: string
+                    example: '2026-01-01T09:00:00.000000Z'
+                  current_team_id:
+                    type: string
+                    example: null
+                    nullable: true
+                  profile_photo_path:
+                    type: string
+                    example: null
+                    nullable: true
+                  settings:
+                    type: object
+                    properties:
+                      picked_up_by_default:
+                        type: boolean
+                        example: true
+                      recycled_by_default:
+                        type: boolean
+                        example: false
+                      deposit_by_default:
+                        type: boolean
+                        example: false
+                      litterbot_enabled:
+                        type: boolean
+                        example: true
+                      consent_to_training_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      photo_filters:
+                        type: string
+                        example: null
+                        nullable: true
+                      per_page:
+                        type: integer
+                        example: 25
+                      sort_column:
+                        type: string
+                        example: id
+                      sort_direction:
+                        type: string
+                        example: desc
+                  created_at:
+                    type: string
+                    example: '2026-01-01T09:00:00.000000Z'
+                  updated_at:
+                    type: string
+                    example: '2026-01-01T09:00:00.000000Z'
+                  two_factor_confirmed_at:
+                    type: string
+                    example: null
+                    nullable: true
+                  profile_photo_url:
+                    type: string
+                    example: 'https://ui-avatars.com/api/?name=H+E&color=1F2937&background=e3faf8'
+      tags:
+        - Endpoints
+  /upload:
+    post:
+      summary: ''
+      operationId: postUpload
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                photo:
+                  type: string
+                  description: 'Must not be greater than 20480 characters.'
+                  example: tjqotbhpzwonwlzospqcs
+              required:
+                - photo
+  /photos/items:
+    post:
+      summary: ''
+      operationId: postPhotosItems
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    delete:
+      summary: ''
+      operationId: deletePhotosItems
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+  /photos/tags:
+    post:
+      summary: ''
+      operationId: postPhotosTags
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+  /my-photos:
+    get:
+      summary: ''
+      operationId: getMyPhotos
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+  /my-photos/ids:
+    get:
+      summary: ''
+      operationId: getMyPhotosIds
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: integer
+                example:
+                  - 3
+                  - 2
+                  - 1
+      tags:
+        - Endpoints
+  /photos/export:
+    get:
+      summary: ''
+      operationId: getPhotosExport
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  photos:
+                    -
+                      id: 1
+                      original_file_name: itaque.jpg
+                      latitude: -40.851004
+                      longitude: -118.861048
+                      taken_at_local: '2025-12-12 03:30:00'
+                      created_at: '2026-01-01T09:00:00+00:00'
+                      items:
+                        -
+                          name: 'Cap (Nitrous Canister Cap)'
+                          picked_up: false
+                          recycled: false
+                          deposit: true
+                          quantity: 5
+                          tags:
+                            -
+                              type: Brand
+                              name: Bentasil
+                            -
+                              type: Brand
+                              name: Solevita
+                        -
+                          name: Book
+                          picked_up: true
+                          recycled: true
+                          deposit: false
+                          quantity: 1
+                          tags:
+                            -
+                              type: Brand
+                              name: Alesto
+                            -
+                              type: Brand
+                              name: Finley
+                    -
+                      id: 2
+                      original_file_name: enim.jpg
+                      latitude: 73.880708
+                      longitude: -84.403203
+                      taken_at_local: '2025-12-22 11:21:00'
+                      created_at: '2026-01-01T09:00:00+00:00'
+                      items:
+                        -
+                          name: 'Drink Pouch'
+                          picked_up: true
+                          recycled: false
+                          deposit: false
+                          quantity: 5
+                          tags:
+                            -
+                              type: Brand
+                              name: Alpen
+                            -
+                              type: Brand
+                              name: 'Fruity Bakes'
+                        -
+                          name: Knife
+                          picked_up: true
+                          recycled: true
+                          deposit: false
+                          quantity: 4
+                          tags:
+                            -
+                              type: Brand
+                              name: Pipers
+                            -
+                              type: Brand
+                              name: Praxis
+                    -
+                      id: 3
+                      original_file_name: nemo.jpg
+                      latitude: 12.781541
+                      longitude: 90.292357
+                      taken_at_local: '2025-11-04 11:51:00'
+                      created_at: '2026-01-01T09:00:00+00:00'
+                      items:
+                        -
+                          name: Cd
+                          picked_up: false
+                          recycled: true
+                          deposit: false
+                          quantity: 2
+                          tags:
+                            -
+                              type: Brand
+                              name: Gobstopper
+                            -
+                              type: Brand
+                              name: 'Ritter Sport'
+                        -
+                          name: 'Toy (Waterpistol)'
+                          picked_up: true
+                          recycled: false
+                          deposit: false
+                          quantity: 5
+                          tags:
+                            -
+                              type: Brand
+                              name: 'Dollar Store'
+                            -
+                              type: Brand
+                              name: Xbull
+                properties:
+                  photos:
+                    type: array
+                    example:
+                      -
+                        id: 1
+                        original_file_name: itaque.jpg
+                        latitude: -40.851004
+                        longitude: -118.861048
+                        taken_at_local: '2025-12-12 03:30:00'
+                        created_at: '2026-01-01T09:00:00+00:00'
+                        items:
+                          -
+                            name: 'Cap (Nitrous Canister Cap)'
+                            picked_up: false
+                            recycled: false
+                            deposit: true
+                            quantity: 5
+                            tags:
+                              -
+                                type: Brand
+                                name: Bentasil
+                              -
+                                type: Brand
+                                name: Solevita
+                          -
+                            name: Book
+                            picked_up: true
+                            recycled: true
+                            deposit: false
+                            quantity: 1
+                            tags:
+                              -
+                                type: Brand
+                                name: Alesto
+                              -
+                                type: Brand
+                                name: Finley
+                      -
+                        id: 2
+                        original_file_name: enim.jpg
+                        latitude: 73.880708
+                        longitude: -84.403203
+                        taken_at_local: '2025-12-22 11:21:00'
+                        created_at: '2026-01-01T09:00:00+00:00'
+                        items:
+                          -
+                            name: 'Drink Pouch'
+                            picked_up: true
+                            recycled: false
+                            deposit: false
+                            quantity: 5
+                            tags:
+                              -
+                                type: Brand
+                                name: Alpen
+                              -
+                                type: Brand
+                                name: 'Fruity Bakes'
+                          -
+                            name: Knife
+                            picked_up: true
+                            recycled: true
+                            deposit: false
+                            quantity: 4
+                            tags:
+                              -
+                                type: Brand
+                                name: Pipers
+                              -
+                                type: Brand
+                                name: Praxis
+                      -
+                        id: 3
+                        original_file_name: nemo.jpg
+                        latitude: 12.781541
+                        longitude: 90.292357
+                        taken_at_local: '2025-11-04 11:51:00'
+                        created_at: '2026-01-01T09:00:00+00:00'
+                        items:
+                          -
+                            name: Cd
+                            picked_up: false
+                            recycled: true
+                            deposit: false
+                            quantity: 2
+                            tags:
+                              -
+                                type: Brand
+                                name: Gobstopper
+                              -
+                                type: Brand
+                                name: 'Ritter Sport'
+                          -
+                            name: 'Toy (Waterpistol)'
+                            picked_up: true
+                            recycled: false
+                            deposit: false
+                            quantity: 5
+                            tags:
+                              -
+                                type: Brand
+                                name: 'Dollar Store'
+                              -
+                                type: Brand
+                                name: Xbull
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        original_file_name:
+                          type: string
+                          example: itaque.jpg
+                        latitude:
+                          type: number
+                          example: -40.851004
+                        longitude:
+                          type: number
+                          example: -118.861048
+                        taken_at_local:
+                          type: string
+                          example: '2025-12-12 03:30:00'
+                        created_at:
+                          type: string
+                          example: '2026-01-01T09:00:00+00:00'
+                        items:
+                          type: array
+                          example:
+                            -
+                              name: 'Cap (Nitrous Canister Cap)'
+                              picked_up: false
+                              recycled: false
+                              deposit: true
+                              quantity: 5
+                              tags:
+                                -
+                                  type: Brand
+                                  name: Bentasil
+                                -
+                                  type: Brand
+                                  name: Solevita
+                            -
+                              name: Book
+                              picked_up: true
+                              recycled: true
+                              deposit: false
+                              quantity: 1
+                              tags:
+                                -
+                                  type: Brand
+                                  name: Alesto
+                                -
+                                  type: Brand
+                                  name: Finley
+                          items:
+                            type: object
+                            properties:
+                              name:
+                                type: string
+                                example: 'Cap (Nitrous Canister Cap)'
+                              picked_up:
+                                type: boolean
+                                example: false
+                              recycled:
+                                type: boolean
+                                example: false
+                              deposit:
+                                type: boolean
+                                example: true
+                              quantity:
+                                type: integer
+                                example: 5
+                              tags:
+                                type: array
+                                example:
+                                  -
+                                    type: Brand
+                                    name: Bentasil
+                                  -
+                                    type: Brand
+                                    name: Solevita
+                                items:
+                                  type: object
+                                  properties:
+                                    type:
+                                      type: string
+                                      example: Brand
+                                    name:
+                                      type: string
+                                      example: Bentasil
+      tags:
+        - Endpoints
+  '/photos/{id}':
+    get:
+      summary: ''
+      operationId: getPhotosId
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  photo:
+                    id: 1
+                    user_id: 1
+                    path: photos/iITW6It2QzqGqLiO6pRh5xQA8rFxNTVwlDmSNAcF.jpg
+                    original_file_name: itaque.jpg
+                    created_at: '2026-01-01T09:00:00.000000Z'
+                    updated_at: '2026-01-01T09:00:00.000000Z'
+                    latitude: -40.851004
+                    longitude: -118.861048
+                    taken_at_local: '2025-12-12 03:30:00'
+                    size_kb: 250
+                    share_token: null
+                    share_expires_at: null
+                    share_view_count: 0
+                    full_path: /storage/photos/iITW6It2QzqGqLiO6pRh5xQA8rFxNTVwlDmSNAcF.jpg
+                    photo_items:
+                      -
+                        id: 2
+                        photo_id: 1
+                        item_id: 40
+                        picked_up: true
+                        recycled: true
+                        quantity: 1
+                        created_at: '2026-01-01T09:00:00.000000Z'
+                        updated_at: '2026-01-01T09:00:00.000000Z'
+                        deposit: false
+                        item:
+                          id: 40
+                          name: Book
+                        tags:
+                          -
+                            id: 67
+                            name: Alesto
+                            pivot:
+                              photo_item_id: 2
+                              tag_id: 67
+                              id: 4
+                              created_at: '2026-01-01T09:00:00.000000Z'
+                              updated_at: '2026-01-01T09:00:00.000000Z'
+                          -
+                            id: 513
+                            name: Finley
+                            pivot:
+                              photo_item_id: 2
+                              tag_id: 513
+                              id: 3
+                              created_at: '2026-01-01T09:00:00.000000Z'
+                              updated_at: '2026-01-01T09:00:00.000000Z'
+                      -
+                        id: 1
+                        photo_id: 1
+                        item_id: 63
+                        picked_up: false
+                        recycled: false
+                        quantity: 5
+                        created_at: '2026-01-01T09:00:00.000000Z'
+                        updated_at: '2026-01-01T09:00:00.000000Z'
+                        deposit: true
+                        item:
+                          id: 63
+                          name: 'Cap (Nitrous Canister Cap)'
+                        tags:
+                          -
+                            id: 157
+                            name: Bentasil
+                            pivot:
+                              photo_item_id: 1
+                              tag_id: 157
+                              id: 2
+                              created_at: '2026-01-01T09:00:00.000000Z'
+                              updated_at: '2026-01-01T09:00:00.000000Z'
+                          -
+                            id: 1317
+                            name: Solevita
+                            pivot:
+                              photo_item_id: 1
+                              tag_id: 1317
+                              id: 1
+                              created_at: '2026-01-01T09:00:00.000000Z'
+                              updated_at: '2026-01-01T09:00:00.000000Z'
+                    photo_suggestions:
+                      -
+                        id: 1
+                        photo_id: 1
+                        item_id: 141
+                        item_score: 75
+                        item_count: 8
+                        brand_tag_id: null
+                        brand_score: null
+                        brand_count: null
+                        content_tag_id: null
+                        content_score: null
+                        content_count: null
+                        is_accepted: null
+                        predictions: null
+                        prediction_items:
+                          items: []
+                          brands: []
+                          content: []
+                        item:
+                          id: 141
+                          name: Inhaler
+                        brand_tag: null
+                        content_tag: null
+                properties:
+                  photo:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      user_id:
+                        type: integer
+                        example: 1
+                      path:
+                        type: string
+                        example: photos/iITW6It2QzqGqLiO6pRh5xQA8rFxNTVwlDmSNAcF.jpg
+                      original_file_name:
+                        type: string
+                        example: itaque.jpg
+                      created_at:
+                        type: string
+                        example: '2026-01-01T09:00:00.000000Z'
+                      updated_at:
+                        type: string
+                        example: '2026-01-01T09:00:00.000000Z'
+                      latitude:
+                        type: number
+                        example: -40.851004
+                      longitude:
+                        type: number
+                        example: -118.861048
+                      taken_at_local:
+                        type: string
+                        example: '2025-12-12 03:30:00'
+                      size_kb:
+                        type: integer
+                        example: 250
+                      share_token:
+                        type: string
+                        example: null
+                        nullable: true
+                      share_expires_at:
+                        type: string
+                        example: null
+                        nullable: true
+                      share_view_count:
+                        type: integer
+                        example: 0
+                      full_path:
+                        type: string
+                        example: /storage/photos/iITW6It2QzqGqLiO6pRh5xQA8rFxNTVwlDmSNAcF.jpg
+                      photo_items:
+                        type: array
+                        example:
+                          -
+                            id: 2
+                            photo_id: 1
+                            item_id: 40
+                            picked_up: true
+                            recycled: true
+                            quantity: 1
+                            created_at: '2026-01-01T09:00:00.000000Z'
+                            updated_at: '2026-01-01T09:00:00.000000Z'
+                            deposit: false
+                            item:
+                              id: 40
+                              name: Book
+                            tags:
+                              -
+                                id: 67
+                                name: Alesto
+                                pivot:
+                                  photo_item_id: 2
+                                  tag_id: 67
+                                  id: 4
+                                  created_at: '2026-01-01T09:00:00.000000Z'
+                                  updated_at: '2026-01-01T09:00:00.000000Z'
+                              -
+                                id: 513
+                                name: Finley
+                                pivot:
+                                  photo_item_id: 2
+                                  tag_id: 513
+                                  id: 3
+                                  created_at: '2026-01-01T09:00:00.000000Z'
+                                  updated_at: '2026-01-01T09:00:00.000000Z'
+                          -
+                            id: 1
+                            photo_id: 1
+                            item_id: 63
+                            picked_up: false
+                            recycled: false
+                            quantity: 5
+                            created_at: '2026-01-01T09:00:00.000000Z'
+                            updated_at: '2026-01-01T09:00:00.000000Z'
+                            deposit: true
+                            item:
+                              id: 63
+                              name: 'Cap (Nitrous Canister Cap)'
+                            tags:
+                              -
+                                id: 157
+                                name: Bentasil
+                                pivot:
+                                  photo_item_id: 1
+                                  tag_id: 157
+                                  id: 2
+                                  created_at: '2026-01-01T09:00:00.000000Z'
+                                  updated_at: '2026-01-01T09:00:00.000000Z'
+                              -
+                                id: 1317
+                                name: Solevita
+                                pivot:
+                                  photo_item_id: 1
+                                  tag_id: 1317
+                                  id: 1
+                                  created_at: '2026-01-01T09:00:00.000000Z'
+                                  updated_at: '2026-01-01T09:00:00.000000Z'
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 2
+                            photo_id:
+                              type: integer
+                              example: 1
+                            item_id:
+                              type: integer
+                              example: 40
+                            picked_up:
+                              type: boolean
+                              example: true
+                            recycled:
+                              type: boolean
+                              example: true
+                            quantity:
+                              type: integer
+                              example: 1
+                            created_at:
+                              type: string
+                              example: '2026-01-01T09:00:00.000000Z'
+                            updated_at:
+                              type: string
+                              example: '2026-01-01T09:00:00.000000Z'
+                            deposit:
+                              type: boolean
+                              example: false
+                            item:
+                              type: object
+                              properties:
+                                id:
+                                  type: integer
+                                  example: 40
+                                name:
+                                  type: string
+                                  example: Book
+                            tags:
+                              type: array
+                              example:
+                                -
+                                  id: 67
+                                  name: Alesto
+                                  pivot:
+                                    photo_item_id: 2
+                                    tag_id: 67
+                                    id: 4
+                                    created_at: '2026-01-01T09:00:00.000000Z'
+                                    updated_at: '2026-01-01T09:00:00.000000Z'
+                                -
+                                  id: 513
+                                  name: Finley
+                                  pivot:
+                                    photo_item_id: 2
+                                    tag_id: 513
+                                    id: 3
+                                    created_at: '2026-01-01T09:00:00.000000Z'
+                                    updated_at: '2026-01-01T09:00:00.000000Z'
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                    example: 67
+                                  name:
+                                    type: string
+                                    example: Alesto
+                                  pivot:
+                                    type: object
+                                    properties:
+                                      photo_item_id: { type: integer, example: 2 }
+                                      tag_id: { type: integer, example: 67 }
+                                      id: { type: integer, example: 4 }
+                                      created_at: { type: string, example: '2026-01-01T09:00:00.000000Z' }
+                                      updated_at: { type: string, example: '2026-01-01T09:00:00.000000Z' }
+                      photo_suggestions:
+                        type: array
+                        example:
+                          -
+                            id: 1
+                            photo_id: 1
+                            item_id: 141
+                            item_score: 75
+                            item_count: 8
+                            brand_tag_id: null
+                            brand_score: null
+                            brand_count: null
+                            content_tag_id: null
+                            content_score: null
+                            content_count: null
+                            is_accepted: null
+                            predictions: null
+                            prediction_items:
+                              items: []
+                              brands: []
+                              content: []
+                            item:
+                              id: 141
+                              name: Inhaler
+                            brand_tag: null
+                            content_tag: null
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            photo_id:
+                              type: integer
+                              example: 1
+                            item_id:
+                              type: integer
+                              example: 141
+                            item_score:
+                              type: integer
+                              example: 75
+                            item_count:
+                              type: integer
+                              example: 8
+                            brand_tag_id:
+                              type: string
+                              example: null
+                              nullable: true
+                            brand_score:
+                              type: string
+                              example: null
+                              nullable: true
+                            brand_count:
+                              type: string
+                              example: null
+                              nullable: true
+                            content_tag_id:
+                              type: string
+                              example: null
+                              nullable: true
+                            content_score:
+                              type: string
+                              example: null
+                              nullable: true
+                            content_count:
+                              type: string
+                              example: null
+                              nullable: true
+                            is_accepted:
+                              type: string
+                              example: null
+                              nullable: true
+                            predictions:
+                              type: string
+                              example: null
+                              nullable: true
+                            prediction_items:
+                              type: object
+                              properties:
+                                items:
+                                  type: array
+                                  example: []
+                                brands:
+                                  type: array
+                                  example: []
+                                content:
+                                  type: array
+                                  example: []
+                            item:
+                              type: object
+                              properties:
+                                id:
+                                  type: integer
+                                  example: 141
+                                name:
+                                  type: string
+                                  example: Inhaler
+                            brand_tag:
+                              type: string
+                              example: null
+                              nullable: true
+                            content_tag:
+                              type: string
+                              example: null
+                              nullable: true
+      tags:
+        - Endpoints
+    delete:
+      summary: ''
+      operationId: deletePhotosId
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: id
+        description: 'The ID of the photo.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/photos/{photo_id}/share':
+    post:
+      summary: ''
+      operationId: postPhotosPhoto_idShare
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                expires_in:
+                  type: integer
+                  description: ''
+                  example: 7
+                  enum:
+                    - 7
+                    - 30
+                    - 90
+                  nullable: true
+    delete:
+      summary: ''
+      operationId: deletePhotosPhoto_idShare
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: photo_id
+        description: 'The ID of the photo.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/photos/{photo_id}/tag-shortcuts/{tagShortcut_id}':
+    post:
+      summary: ''
+      operationId: postPhotosPhoto_idTagShortcutsTagShortcut_id
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                suggestion_id:
+                  type: string
+                  description: 'Must match an existing stored value.'
+                  example: null
+                  nullable: true
+    parameters:
+      -
+        in: path
+        name: photo_id
+        description: 'The ID of the photo.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: tagShortcut_id
+        description: 'The ID of the tagShortcut.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/photos/{photo_id}/items':
+    post:
+      summary: ''
+      operationId: postPhotosPhoto_idItems
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                item_ids:
+                  type: array
+                  description: 'Must match an existing stored value.'
+                  example:
+                    - consequatur
+                  items:
+                    type: string
+                suggestion_id:
+                  type: string
+                  description: 'Must match an existing stored value.'
+                  example: null
+                  nullable: true
+                brand_tag_ids:
+                  type: array
+                  description: 'Must match an existing stored value.'
+                  example:
+                    - 6
+                  items:
+                    type: integer
+                content_tag_ids:
+                  type: array
+                  description: 'Must match an existing stored value.'
+                  example:
+                    - 6
+                  items:
+                    type: integer
+              required:
+                - item_ids
+    parameters:
+      -
+        in: path
+        name: photo_id
+        description: 'The ID of the photo.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/photo-items/{photoItem_id}':
+    post:
+      summary: ''
+      operationId: postPhotoItemsPhotoItem_id
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                picked_up:
+                  type: boolean
+                  description: ''
+                  example: false
+                  nullable: true
+                recycled:
+                  type: boolean
+                  description: ''
+                  example: true
+                  nullable: true
+                deposit:
+                  type: boolean
+                  description: ''
+                  example: false
+                  nullable: true
+                quantity:
+                  type: integer
+                  description: 'Must be at least 1. Must not be greater than 1000.'
+                  example: 21
+                  nullable: true
+    delete:
+      summary: ''
+      operationId: deletePhotoItemsPhotoItem_id
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: photoItem_id
+        description: 'The ID of the photoItem.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/photo-items/{photoItem_id}/tags':
+    post:
+      summary: ''
+      operationId: postPhotoItemsPhotoItem_idTags
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tag_ids:
+                  type: array
+                  description: 'Must match an existing stored value.'
+                  example:
+                    - 6
+                  items:
+                    type: integer
+              required:
+                - tag_ids
+    parameters:
+      -
+        in: path
+        name: photoItem_id
+        description: 'The ID of the photoItem.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/photo-items/{photoItem_id}/tags/{tag_id}':
+    delete:
+      summary: ''
+      operationId: deletePhotoItemsPhotoItem_idTagsTag_id
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: photoItem_id
+        description: 'The ID of the photoItem.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: tag_id
+        description: 'The ID of the tag.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/photo-items/{photoItem_id}/copy':
+    post:
+      summary: ''
+      operationId: postPhotoItemsPhotoItem_idCopy
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: photoItem_id
+        description: 'The ID of the photoItem.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/photo-suggestions/{photoSuggestion_id}/reject':
+    post:
+      summary: ''
+      operationId: postPhotoSuggestionsPhotoSuggestion_idReject
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: photoSuggestion_id
+        description: 'The ID of the photoSuggestion.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  /settings:
+    post:
+      summary: ''
+      operationId: postSettings
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+  /user/tag-shortcuts:
+    get:
+      summary: ''
+      operationId: getUserTagShortcuts
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    post:
+      summary: ''
+      operationId: postUserTagShortcuts
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                shortcut:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: tjqotbhpzwonwlzospqcs
+              required:
+                - shortcut
+  '/user/tag-shortcuts/{tagShortcut_id}':
+    get:
+      summary: ''
+      operationId: getUserTagShortcutsTagShortcut_id
+      description: ''
+      parameters: []
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                example:
+                  tagShortcut:
+                    id: 1
+                    user_id: 1
+                    shortcut: dolorem
+                    created_at: '2026-01-01T09:00:00.000000Z'
+                    updated_at: '2026-01-01T09:00:00.000000Z'
+                    used_times: 0
+                    tag_shortcut_items:
+                      -
+                        id: 1
+                        tag_shortcut_id: 1
+                        item_id: 265
+                        picked_up: true
+                        recycled: false
+                        deposit: false
+                        quantity: 2
+                        created_at: '2026-01-01T09:00:00.000000Z'
+                        updated_at: '2026-01-01T09:00:00.000000Z'
+                        item:
+                          id: 265
+                          name: Sigar
+                        tags:
+                          -
+                            id: 537
+                            name: Freal
+                            pivot:
+                              tag_shortcut_item_id: 1
+                              tag_id: 537
+                              id: 2
+                              created_at: '2026-01-01T09:00:00.000000Z'
+                              updated_at: '2026-01-01T09:00:00.000000Z'
+                          -
+                            id: 1624
+                            name: Soda
+                            pivot:
+                              tag_shortcut_item_id: 1
+                              tag_id: 1624
+                              id: 1
+                              created_at: '2026-01-01T09:00:00.000000Z'
+                              updated_at: '2026-01-01T09:00:00.000000Z'
+                properties:
+                  tagShortcut:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                        example: 1
+                      user_id:
+                        type: integer
+                        example: 1
+                      shortcut:
+                        type: string
+                        example: dolorem
+                      created_at:
+                        type: string
+                        example: '2026-01-01T09:00:00.000000Z'
+                      updated_at:
+                        type: string
+                        example: '2026-01-01T09:00:00.000000Z'
+                      used_times:
+                        type: integer
+                        example: 0
+                      tag_shortcut_items:
+                        type: array
+                        example:
+                          -
+                            id: 1
+                            tag_shortcut_id: 1
+                            item_id: 265
+                            picked_up: true
+                            recycled: false
+                            deposit: false
+                            quantity: 2
+                            created_at: '2026-01-01T09:00:00.000000Z'
+                            updated_at: '2026-01-01T09:00:00.000000Z'
+                            item:
+                              id: 265
+                              name: Sigar
+                            tags:
+                              -
+                                id: 537
+                                name: Freal
+                                pivot:
+                                  tag_shortcut_item_id: 1
+                                  tag_id: 537
+                                  id: 2
+                                  created_at: '2026-01-01T09:00:00.000000Z'
+                                  updated_at: '2026-01-01T09:00:00.000000Z'
+                              -
+                                id: 1624
+                                name: Soda
+                                pivot:
+                                  tag_shortcut_item_id: 1
+                                  tag_id: 1624
+                                  id: 1
+                                  created_at: '2026-01-01T09:00:00.000000Z'
+                                  updated_at: '2026-01-01T09:00:00.000000Z'
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              example: 1
+                            tag_shortcut_id:
+                              type: integer
+                              example: 1
+                            item_id:
+                              type: integer
+                              example: 265
+                            picked_up:
+                              type: boolean
+                              example: true
+                            recycled:
+                              type: boolean
+                              example: false
+                            deposit:
+                              type: boolean
+                              example: false
+                            quantity:
+                              type: integer
+                              example: 2
+                            created_at:
+                              type: string
+                              example: '2026-01-01T09:00:00.000000Z'
+                            updated_at:
+                              type: string
+                              example: '2026-01-01T09:00:00.000000Z'
+                            item:
+                              type: object
+                              properties:
+                                id:
+                                  type: integer
+                                  example: 265
+                                name:
+                                  type: string
+                                  example: Sigar
+                            tags:
+                              type: array
+                              example:
+                                -
+                                  id: 537
+                                  name: Freal
+                                  pivot:
+                                    tag_shortcut_item_id: 1
+                                    tag_id: 537
+                                    id: 2
+                                    created_at: '2026-01-01T09:00:00.000000Z'
+                                    updated_at: '2026-01-01T09:00:00.000000Z'
+                                -
+                                  id: 1624
+                                  name: Soda
+                                  pivot:
+                                    tag_shortcut_item_id: 1
+                                    tag_id: 1624
+                                    id: 1
+                                    created_at: '2026-01-01T09:00:00.000000Z'
+                                    updated_at: '2026-01-01T09:00:00.000000Z'
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                    example: 537
+                                  name:
+                                    type: string
+                                    example: Freal
+                                  pivot:
+                                    type: object
+                                    properties:
+                                      tag_shortcut_item_id: { type: integer, example: 1 }
+                                      tag_id: { type: integer, example: 537 }
+                                      id: { type: integer, example: 2 }
+                                      created_at: { type: string, example: '2026-01-01T09:00:00.000000Z' }
+                                      updated_at: { type: string, example: '2026-01-01T09:00:00.000000Z' }
+      tags:
+        - Endpoints
+    post:
+      summary: ''
+      operationId: postUserTagShortcutsTagShortcut_id
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                shortcut:
+                  type: string
+                  description: 'Must not be greater than 255 characters.'
+                  example: tjqotbhpzwonwlzospqcs
+              required:
+                - shortcut
+    delete:
+      summary: ''
+      operationId: deleteUserTagShortcutsTagShortcut_id
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: tagShortcut_id
+        description: 'The ID of the tagShortcut.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/user/tag-shortcuts/{tagShortcut_id}/copy':
+    post:
+      summary: ''
+      operationId: postUserTagShortcutsTagShortcut_idCopy
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: tagShortcut_id
+        description: 'The ID of the tagShortcut.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/user/tag-shortcuts/{tagShortcut_id}/items':
+    post:
+      summary: ''
+      operationId: postUserTagShortcutsTagShortcut_idItems
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                item_id:
+                  type: string
+                  description: 'Must match an existing stored value.'
+                  example: consequatur
+              required:
+                - item_id
+    parameters:
+      -
+        in: path
+        name: tagShortcut_id
+        description: 'The ID of the tagShortcut.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/user/tag-shortcut-items/{tagShortcutItem_id}':
+    post:
+      summary: ''
+      operationId: postUserTagShortcutItemsTagShortcutItem_id
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                picked_up:
+                  type: boolean
+                  description: ''
+                  example: false
+                  nullable: true
+                recycled:
+                  type: boolean
+                  description: ''
+                  example: true
+                  nullable: true
+                deposit:
+                  type: boolean
+                  description: ''
+                  example: false
+                  nullable: true
+                quantity:
+                  type: integer
+                  description: 'Must be at least 1. Must not be greater than 1000.'
+                  example: 21
+                  nullable: true
+    delete:
+      summary: ''
+      operationId: deleteUserTagShortcutItemsTagShortcutItem_id
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: tagShortcutItem_id
+        description: 'The ID of the tagShortcutItem.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/user/tag-shortcut-items/{tagShortcutItem_id}/tags':
+    post:
+      summary: ''
+      operationId: postUserTagShortcutItemsTagShortcutItem_idTags
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tag_ids:
+                  type: array
+                  description: 'Must match an existing stored value.'
+                  example:
+                    - 6
+                  items:
+                    type: integer
+              required:
+                - tag_ids
+    parameters:
+      -
+        in: path
+        name: tagShortcutItem_id
+        description: 'The ID of the tagShortcutItem.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/user/tag-shortcut-items/{tagShortcutItem_id}/tags/{tag_id}':
+    delete:
+      summary: ''
+      operationId: deleteUserTagShortcutItemsTagShortcutItem_idTagsTag_id
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: tagShortcutItem_id
+        description: 'The ID of the tagShortcutItem.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+      -
+        in: path
+        name: tag_id
+        description: 'The ID of the tag.'
+        example: 1
+        required: true
+        schema:
+          type: integer
+  '/user/tag-shortcut-items/{tagShortcutItem_id}/copy':
+    post:
+      summary: ''
+      operationId: postUserTagShortcutItemsTagShortcutItem_idCopy
+      description: ''
+      parameters: []
+      responses: {}
+      tags:
+        - Endpoints
+    parameters:
+      -
+        in: path
+        name: tagShortcutItem_id
+        description: 'The ID of the tagShortcutItem.'
+        example: 1
+        required: true
+        schema:
+          type: integer

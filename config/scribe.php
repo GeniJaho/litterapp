@@ -54,7 +54,7 @@ return [
 
             // Include these routes even if they did not match the rules above.
             'include' => [
-                'upload', 'my-photos', 'settings',
+                'POST upload', 'GET my-photos', 'GET my-photos/ids', 'POST settings', 'GET api/user',
             ],
 
             // Exclude these routes even if they matched the rules above.
@@ -83,7 +83,7 @@ return [
     'laravel' => [
         // Whether to automatically create a docs endpoint for you to view your generated docs.
         // If this is false, you can still set up routing manually.
-        'add_routes' => true,
+        'add_routes' => false,
 
         // URL path to use for the docs endpoint (if `add_routes` is true).
         // By default, `/docs` opens the HTML page, `/docs.postman` opens the Postman collection, and `/docs.openapi` the OpenAPI spec.
@@ -215,7 +215,7 @@ INTRO
 
     'examples' => [
         // Set this to any number (eg. 1234) to generate the same example values for parameters on each run,
-        'faker_seed' => null,
+        'faker_seed' => 1,
 
         // With API resources and transformers, Scribe tries to generate example models to use in your API responses.
         // By default, Scribe will try the model's factory, and if that fails, try fetching the first from the database.
@@ -268,7 +268,7 @@ INTRO
             UseResponseFileTag::class,
             [
                 ResponseCalls::class,
-                ['only' => ['GET *']],
+                ['only' => ['GET *'], 'except' => ['GET my-photos', 'GET user/tag-shortcuts']],
             ],
         ],
         'responseFields' => [
