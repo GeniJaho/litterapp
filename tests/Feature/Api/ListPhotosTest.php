@@ -194,6 +194,23 @@ test('photos are filtered by tag through the API', function (): void {
     $response->assertJsonPath('data.*.id', [$tagged->id]);
 });
 
+test('photos are filtered by whether their items were picked up through the API', function (): void {
+    $user = User::factory()->create();
+
+    $pickedUp = Photo::factory()->for($user)->create();
+    PhotoItem::factory()->for($pickedUp)->create(['picked_up' => true]);
+
+    $leftBehind = Photo::factory()->for($user)->create();
+    PhotoItem::factory()->for($leftBehind)->create(['picked_up' => false]);
+
+    Sanctum::actingAs($user);
+
+    $response = $this->getJson('/api/photos?picked_up=1');
+
+    $response->assertOk();
+    $response->assertJsonPath('data.*.id', [$pickedUp->id]);
+});
+
 test('the API hands out photos in pages that follow each other by cursor', function (): void {
     $user = User::factory()->create();
     [$first, $second, $third] = Photo::factory()->for($user)->count(3)->create();
