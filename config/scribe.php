@@ -54,7 +54,7 @@ return [
 
             // Include these routes even if they did not match the rules above.
             'include' => [
-                'POST upload', 'GET my-photos', 'GET my-photos/ids', 'POST settings', 'GET api/user',
+                'POST upload', 'GET my-photos', 'GET my-photos/ids', 'POST settings', 'GET api/user', 'GET api/photos',
             ],
 
             // Exclude these routes even if they matched the rules above.
