@@ -29,7 +29,7 @@ class TagShortcut extends Model
     {
         return [
             'tagShortcutItems' => fn (Builder $q) => $q
-                ->with('item:id,name', 'tags:id,name')
+                ->with('item:id,name', 'tags:id,name,tag_type_id')
                 ->orderByDesc('id'),
         ];
     }

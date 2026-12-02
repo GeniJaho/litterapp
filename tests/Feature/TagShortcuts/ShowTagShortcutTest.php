@@ -29,6 +29,7 @@ test('a user can see a tag shortcut', function (): void {
         ->has('tagShortcut.tag_shortcut_items.0.tags', 1)
         ->where('tagShortcut.tag_shortcut_items.0.tags.0.id', $tag->id)
         ->where('tagShortcut.tag_shortcut_items.0.tags.0.name', $tag->name)
+        ->where('tagShortcut.tag_shortcut_items.0.tags.0.tag_type_id', $tag->tag_type_id)
         ->has('tagShortcut.tag_shortcut_items.0.picked_up')
         ->has('tagShortcut.tag_shortcut_items.0.recycled')
         ->has('tagShortcut.tag_shortcut_items.0.deposit')
