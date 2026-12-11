@@ -30,7 +30,7 @@ it('handles a failed response from the suggestion API', function (): void {
 
 it('handles a connection error', function (): void {
     Http::fake([
-        '*/reload' => fn () => throw new ConnectionException('Connection refused'),
+        '*/reload' => fn (): never => throw new ConnectionException('Connection refused'),
     ]);
 
     $this->artisan('ml:reload-index')
