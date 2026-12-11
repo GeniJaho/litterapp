@@ -21,6 +21,9 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Laravel\Jetstream\Contracts\DeletesUsers;
+use Throwable;
 
 class UserResource extends Resource
 {
@@ -131,7 +134,18 @@ class UserResource extends Resource
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->using(function (DeleteBulkAction $action, Collection $records, DeletesUsers $deletesUsers): void {
+                            $records->ensure(User::class)->each(function (User $user) use ($action, $deletesUsers): void {
+                                try {
+                                    $deletesUsers->delete($user);
+                                } catch (Throwable $throwable) {
+                                    $action->reportBulkProcessingFailure();
+
+                                    report($throwable);
+                                }
+                            });
+                        }),
                 ]),
             ])
             ->defaultSort('id', 'desc')

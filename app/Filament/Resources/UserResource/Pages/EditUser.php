@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Filament\Resources\UserResource\Pages;
 
 use App\Filament\Resources\UserResource;
+use App\Models\User;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
+use Laravel\Jetstream\Contracts\DeletesUsers;
 
 class EditUser extends EditRecord
 {
@@ -15,7 +17,12 @@ class EditUser extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->using(function (User $record, DeletesUsers $deletesUsers): bool {
+                    $deletesUsers->delete($record);
+
+                    return true;
+                }),
         ];
     }
 
