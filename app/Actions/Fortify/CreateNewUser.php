@@ -4,6 +4,7 @@ namespace App\Actions\Fortify;
 
 use App\Jobs\CopyDefaultTagShortcutsAndPhotosJob;
 use App\Models\User;
+use App\Rules\PassesTurnstileCheck;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
@@ -25,6 +26,9 @@ class CreateNewUser implements CreatesNewUsers
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => $this->passwordRules(),
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
+            'turnstile_token' => PassesTurnstileCheck::isConfigured() ? ['bail', 'required', 'string', new PassesTurnstileCheck] : '',
+        ], [
+            'turnstile_token.required' => 'Please complete the security check.',
         ])->validate();
 
         $user = User::create([

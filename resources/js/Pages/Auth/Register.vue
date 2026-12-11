@@ -1,5 +1,6 @@
 <script setup>
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import { ref } from 'vue';
 import AuthenticationCard from '@/Components/AuthenticationCard.vue';
 import AuthenticationCardLogo from '@/Components/AuthenticationCardLogo.vue';
 import Checkbox from '@/Components/Checkbox.vue';
@@ -8,6 +9,13 @@ import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import SocialLogin from "@/Components/Auth/SocialLogin.vue";
+import TurnstileWidget from '@/Components/Auth/TurnstileWidget.vue';
+
+defineProps({
+    turnstileSiteKey: String,
+});
+
+const turnstileWidget = ref(null);
 
 const form = useForm({
     name: '',
@@ -15,10 +23,12 @@ const form = useForm({
     password: '',
     password_confirmation: '',
     terms: false,
+    turnstile_token: '',
 });
 
 const submit = () => {
     form.post(route('register'), {
+        onError: () => turnstileWidget.value?.reset(),
         onFinish: () => form.reset('password', 'password_confirmation'),
     });
 };
@@ -97,6 +107,11 @@ const submit = () => {
                     </div>
                     <InputError class="mt-2" :message="form.errors.terms" />
                 </InputLabel>
+            </div>
+
+            <div v-if="turnstileSiteKey" class="mt-4">
+                <TurnstileWidget ref="turnstileWidget" v-model="form.turnstile_token" :site-key="turnstileSiteKey" />
+                <InputError class="mt-2" :message="form.errors.turnstile_token" />
             </div>
 
             <div class="flex items-center justify-end mt-4">
