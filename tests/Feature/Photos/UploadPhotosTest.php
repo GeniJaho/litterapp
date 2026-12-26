@@ -132,9 +132,10 @@ test('a user can upload two photos with the same name but different content', fu
 test('a user can not upload the same photo twice', function (): void {
     $this->actingAs($user = User::factory()->create());
 
-    $this->post('/upload', ['photo' => UploadedFile::fake()->image('photo.jpg')])->assertOk();
-    $this->post('/upload', ['photo' => UploadedFile::fake()->image('photo.jpg')])
-        ->assertSessionHasErrors('photo');
+    $this->postJson('/upload', ['photo' => UploadedFile::fake()->image('photo.jpg')])->assertOk();
+    $this->postJson('/upload', ['photo' => UploadedFile::fake()->image('photo.jpg')])
+        ->assertUnprocessable()
+        ->assertJsonPath('errors.photo.0', 'Already uploaded');
 
     expect($user->photos()->count())->toBe(1);
 });
@@ -208,17 +209,6 @@ test('the response tells whether the photo has a location', function (?float $la
     'with a location' => [52.08, 5.12, true],
     'without a location' => [null, null, false],
 ]);
-
-test('a duplicate photo is rejected with an error the uploader can show', function (): void {
-    $this->actingAs($user = User::factory()->create());
-
-    $this->postJson('/upload', ['photo' => UploadedFile::fake()->image('photo.jpg')])->assertOk();
-    $this->postJson('/upload', ['photo' => UploadedFile::fake()->image('photo.jpg')])
-        ->assertUnprocessable()
-        ->assertJsonPath('errors.photo.0', 'You have already uploaded this photo!');
-
-    expect($user->photos()->count())->toBe(1);
-});
 
 test('a photo in a format the server can not read is rejected with a helpful error', function (): void {
     $this->actingAs($user = User::factory()->create());

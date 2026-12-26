@@ -32,7 +32,7 @@ class StorePhotosRequest extends FormRequest
         return [
             'photo' => [
                 'required',
-                'mimes:jpg,jpeg,png,webp,heic,heif',
+                'mimes:jpg,jpeg,png,webp',
                 'max:20480',
                 // for extra security https://securinglaravel.com/p/laravel-security-file-upload-vulnerability/comment/3666187
                 'dimensions:min_width=1,min_height=1',
@@ -46,7 +46,7 @@ class StorePhotosRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'photo.dimensions' => 'Use a JPG, PNG or WebP photo',
+            'photo.mimes' => 'Use a JPG, PNG or WebP photo',
         ];
     }
 
@@ -87,7 +87,7 @@ class StorePhotosRequest extends FormRequest
                 $this->contentHash = $contentHash;
 
                 if ($this->photoExists($user)) {
-                    $validator->errors()->add('photo', 'You have already uploaded this photo!');
+                    $validator->errors()->add('photo', 'Already uploaded');
                 }
             },
         ];

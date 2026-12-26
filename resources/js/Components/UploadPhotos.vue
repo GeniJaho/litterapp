@@ -2,6 +2,7 @@
 import {Link, usePage} from '@inertiajs/vue3'
 // Import FilePond
 import vueFilePond from 'vue-filepond';
+import {FileStatus} from 'filepond';
 
 // Import plugins
 import FilePondPluginImagePreview from 'filepond-plugin-image-preview/dist/filepond-plugin-image-preview';
@@ -31,21 +32,23 @@ const FilePond = vueFilePond(
 
 const photosWithoutLocation = ref(0);
 
+const parseJson = response => {
+    try {
+        return JSON.parse(response);
+    } catch {
+        return null;
+    }
+};
+
 const countMissingLocation = response => {
-    if (JSON.parse(response).has_location === false) {
+    if (parseJson(response)?.has_location === false) {
         photosWithoutLocation.value++;
     }
 
     return response;
 };
 
-const uploadErrorMessage = response => {
-    try {
-        return JSON.parse(response).errors.photo[0];
-    } catch {
-        return 'Error during upload';
-    }
-};
+const uploadErrorMessage = response => parseJson(response)?.errors?.photo?.[0] ?? 'Error during upload';
 
 const server = {
     url: '.', // current host
@@ -75,49 +78,19 @@ const acceptedFileTypes = [
     '.heif',
 ];
 
-const customFileValidation = (source, type) => new Promise((resolve, reject) => {
-    if (type) {
-        return resolve(type);
-    }
-
-    // Unrecognized mime type, looking for a file extension
-    const uploadedFileExtension = source.name.split('.').pop()?.toLowerCase();
-
-    // Checking if the file extension is accepted
-    const isAllowed = acceptedFileTypes.find(fileType => fileType.split('.').pop() === uploadedFileExtension) !== undefined;
-
-    if (isAllowed) {
-        // Resolve with our "false" mime type
-        resolve('.' + uploadedFileExtension);
-    } else {
-        // Even the extension is not accepted, reject
-        reject('.' + uploadedFileExtension);
-    }
-});
-
-const isIdle = ref(true);
 const uploadProgress = ref(0);
 const pond = ref(null);
 
+const finishedStatuses = [FileStatus.PROCESSING_COMPLETE, FileStatus.PROCESSING_ERROR, FileStatus.LOAD_ERROR];
+
 const updateProgress = () => {
     const files = pond.value.getFiles();
-
-    // https://pqina.nl/filepond/docs/api/exports/#filestatus
-    const finishedFiles = files.filter(file => [5, 6, 8].includes(file.status)); // PROCESSING_COMPLETE, PROCESSING_ERROR, LOAD_ERROR
+    const finishedFiles = files.filter(file => finishedStatuses.includes(file.status));
 
     uploadProgress.value = files.length
         ? (finishedFiles.length / files.length) * 100
         : 0;
 }
-
-// Stupid solution, but it works for now
-// The Vue filepond does not currently expose the status property
-// https://github.com/pqina/vue-filepond/issues/139
-setInterval(() => {
-    if (pond.value) {
-        isIdle.value = [0, 1, 4].includes(pond.value._pond?.status); // EMPTY, IDLE, READY
-    }
-}, 1000);
 
 </script>
 
@@ -143,7 +116,7 @@ setInterval(() => {
                         class="mb-4 flex justify-center">
                         <Link
                             :href="route('my-photos')">
-                            <PrimaryButton :disabled="uploadProgress < 100 && ! isIdle">Go to My Photos</PrimaryButton>
+                            <PrimaryButton :disabled="uploadProgress < 100">Go to My Photos</PrimaryButton>
                         </Link>
                     </div>
                     <div v-if="photosWithoutLocation > 0"
@@ -154,7 +127,7 @@ setInterval(() => {
                         </p>
                         <p class="mt-1">
                             Check that location is turned on in your camera app. If it is, your phone may have removed it: Android does this when you choose photos in a browser.
-                            To keep the location, copy the original photos to a computer with a USB cable and upload them from there.
+                            To keep the location, copy the original photos to a computer with a USB cable and upload them from there. Then delete the copies without a location from My Photos.
                         </p>
                     </div>
                     <file-pond
@@ -163,7 +136,6 @@ setInterval(() => {
                         allow-multiple="true"
                         allow-revert="false"
                         :accepted-file-types="acceptedFileTypes"
-                        :file-validate-type-detect-type="customFileValidation"
                         file-validate-type-label-expected-types="Use a JPG, PNG or WebP photo"
                         :label-file-processing-error="error => error.body"
                         max-file-size="20MB"
@@ -174,6 +146,8 @@ setInterval(() => {
                         image-resize-mode="contain"
                         image-resize-upscale="false"
                         :server="server"
+                        @updatefiles="updateProgress"
+                        @processfilestart="updateProgress"
                         @processfile="updateProgress"
                         @error="updateProgress"
                     />
