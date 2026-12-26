@@ -29,6 +29,24 @@ const FilePond = vueFilePond(
     FilePondPluginFileValidateSize,
 );
 
+const photosWithoutLocation = ref(0);
+
+const countMissingLocation = response => {
+    if (JSON.parse(response).has_location === false) {
+        photosWithoutLocation.value++;
+    }
+
+    return response;
+};
+
+const uploadErrorMessage = response => {
+    try {
+        return JSON.parse(response).errors.photo[0];
+    } catch {
+        return 'Error during upload';
+    }
+};
+
 const server = {
     url: '.', // current host
     process: {
@@ -37,10 +55,11 @@ const server = {
         withCredentials: false,
         headers: {
             'X-CSRF-TOKEN': page.props.csrf_token,
+            'Accept': 'application/json',
         },
         timeout: 120000, // 2 minutes
-        onload: null,
-        onerror: null,
+        onload: countMissingLocation,
+        onerror: uploadErrorMessage,
         ondata: null,
     },
     fetch: null,
@@ -84,10 +103,10 @@ const updateProgress = () => {
     const files = pond.value.getFiles();
 
     // https://pqina.nl/filepond/docs/api/exports/#filestatus
-    const processedFiles = files.filter(file => file.status === 5); // PROCESSING_COMPLETE
+    const finishedFiles = files.filter(file => [5, 6, 8].includes(file.status)); // PROCESSING_COMPLETE, PROCESSING_ERROR, LOAD_ERROR
 
     uploadProgress.value = files.length
-        ? (processedFiles.length / files.length) * 100
+        ? (finishedFiles.length / files.length) * 100
         : 0;
 }
 
@@ -127,6 +146,17 @@ setInterval(() => {
                             <PrimaryButton :disabled="uploadProgress < 100 && ! isIdle">Go to My Photos</PrimaryButton>
                         </Link>
                     </div>
+                    <div v-if="photosWithoutLocation > 0"
+                        role="status"
+                        class="mb-4 rounded-md bg-yellow-100 p-4 text-sm text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
+                        <p class="font-semibold">
+                            {{ photosWithoutLocation === 1 ? '1 photo has no location' : `${photosWithoutLocation} photos have no location` }}
+                        </p>
+                        <p class="mt-1">
+                            Check that location is turned on in your camera app. If it is, your phone may have removed it: Android does this when you choose photos in a browser.
+                            To keep the location, copy the original photos to a computer with a USB cable and upload them from there.
+                        </p>
+                    </div>
                     <file-pond
                         name="photo"
                         ref="pond"
@@ -134,7 +164,8 @@ setInterval(() => {
                         allow-revert="false"
                         :accepted-file-types="acceptedFileTypes"
                         :file-validate-type-detect-type="customFileValidation"
-                        file-validate-type-label-expected-types="Only images are allowed"
+                        file-validate-type-label-expected-types="Use a JPG, PNG or WebP photo"
+                        :label-file-processing-error="error => error.body"
                         max-file-size="20MB"
                         image-transform-output-strip-image-head="false"
                         image-transform-output-quality="75"

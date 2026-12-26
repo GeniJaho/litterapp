@@ -195,6 +195,41 @@ test('the SuggestPhotoItem job is not dispatched when LitterBot is disabled app-
     Bus::assertNotDispatched(SuggestPhotoItem::class);
 });
 
+test('the response tells whether the photo has a location', function (?float $latitude, ?float $longitude, bool $hasLocation): void {
+    $this->mock(ExtractsExifFromPhoto::class)
+        ->shouldReceive('run')
+        ->andReturn(['latitude' => $latitude, 'longitude' => $longitude, 'taken_at_local' => null]);
+    $this->actingAs(User::factory()->create());
+
+    $this->postJson('/upload', ['photo' => UploadedFile::fake()->image('photo.jpg')])
+        ->assertOk()
+        ->assertExactJson(['has_location' => $hasLocation]);
+})->with([
+    'with a location' => [52.08, 5.12, true],
+    'without a location' => [null, null, false],
+]);
+
+test('a duplicate photo is rejected with an error the uploader can show', function (): void {
+    $this->actingAs($user = User::factory()->create());
+
+    $this->postJson('/upload', ['photo' => UploadedFile::fake()->image('photo.jpg')])->assertOk();
+    $this->postJson('/upload', ['photo' => UploadedFile::fake()->image('photo.jpg')])
+        ->assertUnprocessable()
+        ->assertJsonPath('errors.photo.0', 'You have already uploaded this photo!');
+
+    expect($user->photos()->count())->toBe(1);
+});
+
+test('a photo in a format the server can not read is rejected with a helpful error', function (): void {
+    $this->actingAs($user = User::factory()->create());
+
+    $this->postJson('/upload', ['photo' => UploadedFile::fake()->createWithContent('photo.heic', 'heic')])
+        ->assertUnprocessable()
+        ->assertJsonPath('errors.photo.0', 'Use a JPG, PNG or WebP photo');
+
+    expect($user->photos()->count())->toBeZero();
+});
+
 test('a photo that is not a file is rejected with a validation error', function (): void {
     $this->actingAs($user = User::factory()->create());
 

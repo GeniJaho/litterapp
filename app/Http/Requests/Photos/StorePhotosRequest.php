@@ -41,6 +41,16 @@ class StorePhotosRequest extends FormRequest
     }
 
     /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'photo.dimensions' => 'Use a JPG, PNG or WebP photo',
+        ];
+    }
+
+    /**
      * FilePond posts a metadata string under the same name as the file,
      * and Laravel 13 lets regular input take precedence over files.
      *
