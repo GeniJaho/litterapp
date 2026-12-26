@@ -38,6 +38,8 @@ class UploadPhotosController extends Controller
             SuggestPhotoItem::dispatch($photo);
         }
 
-        return response()->json();
+        return response()->json([
+            'has_location' => $photo->latitude !== null && $photo->longitude !== null,
+        ]);
     }
 }
